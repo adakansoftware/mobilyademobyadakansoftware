@@ -23,7 +23,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <span className="rail-city">{site.city}</span>
       </aside>
       <div className="mobile-top"><Link href="/">Adakan<span>.</span></Link><Link href="/katalog">Katalog</Link></div>
-      <div className="site-content">{children}<footer className="footer"><span>Adakan Mobilya · {site.city}</span><span>Tasarım: Adakan Software</span></footer></div>
+      <div className="site-content">{children}<footer className="footer"><span>Adakan Mobilya · {site.city}</span><div className="footer-design-credit">Designed by{' '}<a href="https://www.adakansoftware.com" target="_blank" rel="noopener noreferrer">Adakan Software</a></div></footer></div>
       <nav className="mobile-nav" aria-label="Alt gezinme">{links.map((item) => <Link key={item.href} className={pathname === item.href ? 'active' : ''} href={item.href}>{item.label}</Link>)}</nav>
     </>
   )

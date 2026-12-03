@@ -2,11 +2,16 @@
   "name": "my-project",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "pnpm build && playwright test tests/storefront.spec.ts tests/catalog.spec.ts",
+    "test:visual": "pnpm build && playwright test tests/appearance.spec.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -17,15 +22,17 @@
     "next": "16.4.6",
     "react": "^19",
     "react-dom": "^19",
-    "shadcn": "^4.11.0",
     "tailwind-merge": "^3.3.1",
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.4.6",
     "postcss": "^8.5",
     "tailwindcss": "^4.3.3",
     "typescript": "5.7.3"
